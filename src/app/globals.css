@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-geist-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-primaryText antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-primaryText font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .pill-btn {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 font-medium transition-colors duration-200;
+  }
+
+  .pill-btn-dark {
+    @apply bg-primary text-white hover:bg-primary/90;
+  }
+
+  .pill-btn-white {
+    @apply bg-white text-primary shadow-sm hover:bg-gray-100;
+  }
+
+  .section-header {
+    @apply flex items-center justify-between mb-8 px-4 md:px-0;
+  }
+
+  .product-card {
+    @apply bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 transition-transform hover:-translate-y-1 duration-300;
+  }
+
+  .nav-pill {
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-all border border-transparent;
+  }
+
+  .nav-pill-active {
+    @apply bg-primary text-white;
+  }
+
+  .nav-pill-inactive {
+    @apply text-secondaryText hover:bg-gray-100;
+  }
+
+  .glass-panel {
+    @apply bg-white/40 backdrop-blur-md border border-white/30 rounded-xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
