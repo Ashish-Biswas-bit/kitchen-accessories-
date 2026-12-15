@@ -6,6 +6,7 @@ import { useState } from 'react'
 import heroImage from '../../hero section.jpeg'
 import storyImage from '../../Our story.jpeg'
 import { CATEGORIES, GALLERY, PRODUCTS, TESTIMONIALS, TRUST_FEATURES } from '@/lib/data'
+import Navbar, { type ProductSort } from '@/components/Navbar'
 import type { Product } from '@/lib/types'
 
 const collectionProductSlugs = new Set([
@@ -20,7 +21,6 @@ const collectionProductSlugs = new Set([
 ])
 const collectionProducts = PRODUCTS.filter((product) => collectionProductSlugs.has(product.slug))
 const featuredProducts = collectionProducts.slice(0, 4)
-const quickCategories = ['All', 'Cookware', 'Storage', 'Appliances', 'Utensils'] as const
 
 function ProductCard({ product }: { product: Product }) {
   return (
@@ -72,7 +72,8 @@ function PillArrow() {
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All')
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [sortOption, setSortOption] = useState<ProductSort>('new')
 
   const matchesCategory = (product: Product) => {
     if (selectedCategory === 'All') return true
@@ -82,88 +83,26 @@ export default function Home() {
     return product.category === selectedCategory
   }
 
-  const filteredFeatured = featuredProducts.filter(matchesCategory)
-  const filteredCollection = collectionProducts.filter(matchesCategory)
+  const matchesSearch = (product: Product) => product.name.toLowerCase().includes(searchTerm.trim().toLowerCase())
+  const sortProducts = (products: Product[]) => [...products].sort((a, b) => {
+    if (sortOption === 'best-selling') return b.reviews - a.reviews
+    if (sortOption === 'discounted') return (b.discount ?? 0) - (a.discount ?? 0)
+    return Number(Boolean(b.isNew)) - Number(Boolean(a.isNew))
+  })
+
+  const filteredFeatured = sortProducts(featuredProducts.filter(matchesCategory).filter(matchesSearch))
+  const filteredCollection = sortProducts(collectionProducts.filter(matchesCategory).filter(matchesSearch))
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white">
-      <header className="bg-white shadow-sm">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid h-16 grid-cols-3 items-center">
-            <button type="button" aria-label="Open menu" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)} className="flex w-fit items-center justify-start text-primary md:hidden">
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-            <Link href="/" className="flex items-center justify-center gap-1 text-primary sm:gap-2" aria-label="KitchenBD home">
-              <svg className="h-5 w-5 shrink-0 sm:h-8 sm:w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3 3 12l9 9 9-9-9-9Z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h8M12 8v8" />
-              </svg>
-              <span className="text-lg font-bold sm:text-2xl">KitchenBD</span>
-            </Link>
-            <div className="flex items-center justify-end gap-4">
-              <Link href="/about" className="hidden text-sm text-gray-600 hover:text-primary md:inline">About</Link>
-              <Link href="/faq" className="hidden text-sm text-gray-600 hover:text-primary md:inline">FAQ</Link>
-              <button type="button" aria-label="Shopping bag" className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-primary hover:bg-cream">
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.8">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 8h14l1 13H4L5 8Z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 9V6a3 3 0 0 1 6 0v3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-          <nav aria-label="Product navigation" className="flex flex-col gap-3 pb-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
-            <div className="hidden shrink-0 items-center gap-3 md:flex">
-              <button type="button" className="inline-flex h-10 items-center gap-2 rounded-full border border-gray-200 px-4 text-sm text-primary">
-                Categories <span aria-hidden="true">⌄</span>
-              </button>
-              <button type="button" className="inline-flex h-10 items-center gap-2 rounded-full border border-gray-200 px-4 text-sm text-primary">
-                New Product <span aria-hidden="true">⌄</span>
-              </button>
-            </div>
-            <label className="flex h-10 w-full items-center gap-2 rounded-full border border-gray-200 px-4 text-gray-500 md:min-w-[180px] md:max-w-md md:flex-1">
-              <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                <circle cx="11" cy="11" r="7" /><path strokeLinecap="round" d="m20 20-4-4" />
-              </svg>
-              <input aria-label="Search products" placeholder="Search products" className="w-full bg-transparent text-sm outline-none placeholder:text-gray-500" />
-            </label>
-            <div className="no-scrollbar flex w-full items-center gap-2 overflow-x-auto pb-1 md:w-auto md:flex-1 md:justify-end md:overflow-visible">
-              {quickCategories.map((category) => (
-                <button
-                  type="button"
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  aria-pressed={selectedCategory === category}
-                  className={`inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm transition ${selectedCategory === category ? 'bg-primary text-white' : 'bg-cream text-primary hover:bg-[#e9e6dc]'}`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </nav>
-        </div>
-        <div className={`fixed inset-0 z-50 md:hidden ${mobileMenuOpen ? 'visible' : 'invisible'}`}>
-          <button
-            type="button"
-            aria-label="Close menu"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`absolute inset-0 bg-black/40 transition-opacity ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}
-          />
-          <nav
-            aria-label="Mobile menu"
-            aria-hidden={!mobileMenuOpen}
-            className={`absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col gap-5 bg-white p-6 shadow-xl transition-transform duration-300 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xl font-bold text-primary">KitchenBD</span>
-              <button type="button" aria-label="Close menu" onClick={() => setMobileMenuOpen(false)} className="text-2xl text-primary">×</button>
-            </div>
-            <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="font-medium text-gray-700">About</Link>
-            <Link href="/faq" onClick={() => setMobileMenuOpen(false)} className="font-medium text-gray-700">FAQ</Link>
-          </nav>
-        </div>
-      </header>
+      <Navbar
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+        searchTerm={searchTerm}
+        onSearchTermChange={setSearchTerm}
+        sortOption={sortOption}
+        onSortChange={setSortOption}
+      />
 
       <main>
         <section className="relative isolate min-h-[360px] overflow-hidden bg-primary sm:min-h-[480px]">
@@ -238,7 +177,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#F4F2EA] py-12 md:py-16">
+        <section id="collection" className="scroll-mt-32 bg-[#F4F2EA] py-12 md:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
               <div>
@@ -316,7 +255,7 @@ export default function Home() {
         <section className="relative isolate flex min-h-[440px] items-center py-12 md:py-16">
           <div className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "linear-gradient(rgba(17,42,36,.45), rgba(17,42,36,.45)), url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=85')" }} />
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-4 max-w-xl rounded-3xl bg-white p-6 text-center shadow-xl sm:mx-auto sm:p-10">
+            <div className="mx-auto w-[calc(100%-2rem)] max-w-xl rounded-3xl bg-white p-6 text-center shadow-xl sm:p-10">
               <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-gray-500">A little something for your kitchen</p>
               <h2 className="mb-4 text-xl font-bold text-primary sm:text-3xl">Get 45% off on Everything</h2>
               <p className="mb-6 text-sm text-gray-600 sm:text-base">Upgrade your kitchen with premium essentials — cook smarter, serve beautifully, every day.</p>
