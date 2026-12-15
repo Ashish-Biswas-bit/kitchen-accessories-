@@ -14,14 +14,14 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     return { title: 'Product Not Found', description: 'The product you are looking for could not be found.' }
   }
   return {
-    title: `${product.name} - Chefsy`,
-    description: product.description,
+    title: `${product.name} - KitchenBD`,
+    description: `KitchenBD - ${product.description}`,
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
-      title: `${product.name} - Chefsy`,
-      description: product.description,
+      title: `${product.name} - KitchenBD`,
+      description: `KitchenBD - ${product.description}`,
       images: [product.image],
-      siteName: 'Chefsy',
+      siteName: 'KitchenBD',
       locale: 'bn_BD',
       type: 'website',
     },
@@ -35,16 +35,12 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": product.name,
-    "image": [
-      product.image,
-      'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=85',
-      'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1600&q=85',
-    ],
+    "image": [product.image],
     "description": product.description,
-    "brand": { "@type": "Brand", "name": "Chefsy" },
+    "brand": { "@type": "Brand", "name": "KitchenBD" },
     "offers": {
       "@type": "Offer",
-      "url": `https://chefsy.com.bd/product/${product.slug}`,
+      "url": `https://kitchenbd.com.bd/product/${product.slug}`,
       "priceCurrency": "BDT",
       "price": product.price.toString(),
       "itemCondition": "https://schema.org/NewCondition",

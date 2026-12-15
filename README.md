@@ -1,6 +1,6 @@
-# Chefsy — Premium Kitchen Accessories Storefront
+# KitchenBD — Premium Kitchen Accessories Storefront
 
-A high-converting, SEO-friendly e-commerce storefront for Bangladesh, built with **Next.js 14 (App Router) + TypeScript + Tailwind CSS**. The UI replicates the "Chefsy" reference design pixel-perfectly: deep emerald `#112A24`, warm cream `#F4F2EA`, pill buttons with the circular right-up arrow, and real kitchen photography from Unsplash.
+A high-converting, SEO-friendly e-commerce storefront for Bangladesh, built with **Next.js 14 (App Router) + TypeScript + Tailwind CSS**. The UI replicates the "KitchenBD" reference design pixel-perfectly: deep emerald `#112A24`, warm cream `#F4F2EA`, pill buttons with the circular right-up arrow, and real kitchen photography from Unsplash.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Copy `.env.example` to `.env.local` and fill in:
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel ID used by the browser pixel |
 | `META_ACCESS_TOKEN` | Server-side CAPI access token (keep secret — never expose to the client) |
 | `NEXT_PUBLIC_META_APP_ID` | Meta App ID for pixel init |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (default `https://chefsy.com.bd`) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (default `https://kitchenbd.com.bd`) |
 
 ## What was built
 
@@ -32,7 +32,7 @@ Copy `.env.example` to `.env.local` and fill in:
 - Defined in `tailwind.config.ts` and `src/app/globals.css`.
 
 ### Home page — `src/app/page.tsx` (all 11 sections)
-1. Two-tier header: hamburger left, centered **Chefsy** monogram logo, `About`/`FAQ` + bag icon right; second row with `Categories ▾` / `New Product ▾` selects, rounded search pill, and quick-filter pills (`Cookware`, `Storage`, `Appliances`, `Utensils`).
+1. Two-tier header: hamburger left, centered **KitchenBD** geometric logo, `About`/`FAQ` + bag icon right; second row with `Categories ▾` / `New Product ▾` selects, rounded search pill, and quick-filter pills (`Cookware`, `Storage`, `Appliances`, `Utensils`).
 2. Full-width rounded hero: **"Smart Kitchen Delicious Results."**, subtext, white `Shop Now` pill with dark `↗` circle, bottom-left frosted glass trust card (avatars + "12K+ Satisfied Customers"), bottom-right circular `← →` slider controls.
 3. Categories carousel — `Frying Pans`, `Mixing Bowls`, `Spice Jars`, `Serving Trays` cards with white pill labels.
 4. Featured "New Arrivals" carousel: interactive pills (`All` active in `#112A24`, `Cookware`, `Tools & Utensils`, `Storage`), product cards with `NEW` badge, `-10% OFF` / `-50% OFF` orange badges, wishlist heart, dark `Order Now` button, BDT prices (e.g. ৳1,250, strikethrough ৳1,650).
@@ -42,7 +42,7 @@ Copy `.env.example` to `.env.local` and fill in:
 8. Gallery carousel with staggered-height kitchen photos.
 9. Testimonials on cream — white quote cards with bold quote icon, review text, name/role (e.g. *Anika S. — Home Chef*).
 10. Bottom promo banner: centered white card *"Get 45% off on Everything"* with dark-emerald `Shop Now ↗` pill.
-11. Footer in `#112A24`: Contact / Quick Links / Services / Community / Support columns, large centered **Chefsy** logo, Instagram / YouTube / Facebook / TikTok links.
+11. Footer in `#112A24`: Contact / Quick Links / Services / Community / Support columns, large centered **KitchenBD** logo, Instagram / YouTube / Facebook / TikTok links.
 
 ### Product page — `/product/[slug]`
 - `#112A24` + `#F4F2EA` aesthetic, multi-image gallery with thumbnails, rating, bulleted specs, quantity stepper.

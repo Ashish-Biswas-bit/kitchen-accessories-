@@ -5,13 +5,13 @@ import '@/app/globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Chefsy - Premium Kitchen Accessories',
-  description: 'Premium kitchen essentials and accessories for Bangladeshi homes. Shop cookware, utensils, appliances and more with cash on delivery nationwide.',
+  title: 'KitchenBD - Premium Kitchen Accessories',
+  description: 'KitchenBD - Premium kitchen essentials and accessories for Bangladeshi homes. Shop cookware, utensils, appliances and more with cash on delivery nationwide.',
   openGraph: {
-    title: 'Chefsy - Smart Kitchen Delicious Results',
-    description: 'Premium kitchen essentials and accessories for Bangladeshi homes.',
+    title: 'KitchenBD - Premium Kitchen Accessories',
+    description: 'KitchenBD - Premium kitchen essentials and accessories for Bangladeshi homes.',
     images: ['https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=85'],
-    siteName: 'Chefsy',
+    siteName: 'KitchenBD',
     locale: 'bn_BD',
   },
 }

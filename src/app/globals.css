@@ -9,10 +9,11 @@
 
   html {
     scroll-behavior: smooth;
+    @apply overflow-x-hidden;
   }
 
   body {
-    @apply bg-white text-primaryText antialiased;
+    @apply overflow-x-hidden bg-white text-primaryText antialiased;
   }
 
   h1,
@@ -63,5 +64,14 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

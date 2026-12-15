@@ -26,11 +26,7 @@ export default function ProductDetail({ slug }: { slug: string }) {
     return <div>Product not found.</div>
   }
 
-  const productImages = [
-    product.image,
-    'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=85',
-    'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1600&q=85',
-  ]
+  const productImages = [product.image]
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -113,17 +109,17 @@ export default function ProductDetail({ slug }: { slug: string }) {
       />
 
       <div className="min-h-screen bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col lg:flex-row gap-12">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
             {/* Left: Image Gallery */}
             <div className="w-full lg:w-1/2">
-              <div className="relative w-full h-96 lg:h-auto rounded-2xl overflow-hidden shadow-lg">
+              <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#F4F3EF] shadow-lg">
                 <Image
                   src={productImages[imageIndex]}
                   alt={product.name}
-                  width={800}
-                  height={800}
-                  className="object-cover"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain mix-blend-multiply p-5"
                 />
                 <div className="absolute top-4 left-4 flex space-x-2">
                   {product.isNew && (
@@ -148,7 +144,7 @@ export default function ProductDetail({ slug }: { slug: string }) {
                       alt={`${product.name} - view ${index + 1}`}
                       width={100}
                       height={100}
-                      className="object-cover"
+                      className="object-contain mix-blend-multiply"
                     />
                   </button>
                 ))}
@@ -157,14 +153,14 @@ export default function ProductDetail({ slug }: { slug: string }) {
 
             {/* Right: Product Details */}
             <div className="w-full lg:w-1/2">
-              <h1 className="text-3xl lg:text-4xl font-bold text-primaryText mb-4">
+              <h1 className="mb-4 text-2xl font-bold text-primaryText sm:text-3xl lg:text-4xl">
                 {product.name}
               </h1>
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-3xl font-bold text-primaryText">
+              <div className="mb-6 flex flex-wrap items-center gap-2 sm:gap-4">
+                <span className="text-2xl font-bold text-primaryText sm:text-3xl">
                   ৳{product.price.toLocaleString('bn')}
                 </span>
-                <span className="text-xl text-gray-400 line-through">
+                <span className="text-lg text-gray-400 line-through sm:text-xl">
                   ৳{product.oldPrice.toLocaleString('bn')}
                 </span>
                 {product.discount && product.discount > 0 && (
